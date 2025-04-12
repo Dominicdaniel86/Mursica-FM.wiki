@@ -11,7 +11,6 @@ Here, you can find comprehensive details about the project, including its struct
 - [**CDK Guide:**](https://github.com/Dominicdaniel86/Mursica-FM/wiki/CDK-Guide) Learn how to use the AWS Cloud Development Kit (CDK) for infrastructure as code in the project.
 - [**Contributing:**](https://github.com/Dominicdaniel86/Mursica-FM/wiki/Contributing) Understand the process for contributing to the project, including coding standards and submission procedures.
 - [**Database:**](https://github.com/Dominicdaniel86/Mursica-FM/wiki/Database) Get insights into the database schema, queries, and management practices.
-- [**Developer Guide:**](https://github.com/Dominicdaniel86/Mursica-FM/wiki/Developer-Guide) Access detailed instructions on how to get started for developing in this project.
 - [**Developing:**](https://github.com/Dominicdaniel86/Mursica-FM/wiki/Developing) Learn how to set up the project and start developing locally.
 - [**Project Structure:**](https://github.com/Dominicdaniel86/Mursica-FM/wiki/Project-Structure) Understand the organization of the project's files and directories.
 - [**Roadmap:**](https://github.com/Dominicdaniel86/Mursica-FM/wiki/Roadmap) Discover the future plans and goals for Mursica-FM.

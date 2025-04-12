@@ -83,7 +83,4 @@ This model represents users of the application.
 
 ### Applying Migrations
 
-To apply schema changes to the database, run the following command in the `backend` directory:
-
-```bash
-npm run prisma:migrate
+To apply schema changes to the database, run the following command in the `backend` directory: `npm run prisma:migrate`. More details can be found on the [Developing](https://github.com/Dominicdaniel86/Mursica-FM/wiki/Developing) page.

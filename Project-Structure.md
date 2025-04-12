@@ -17,13 +17,13 @@ The root directory contains general configuration files and documentation for th
 
 This directory contains the backend code and related configurations:
 
-- **`.env`**: Environment variables for the backend.
+- **`.env`**: Environment variables for the backend *(not stored in GitHub)*.
 - **`.example.env`**: Example environment variables for reference.
 - **`Dockerfile`**: Docker configuration for the backend container.
 - **`nodemon.json`**: Configuration for Nodemon to auto-restart the server during development.
 - **`package.json`**: Lists dependencies and scripts for the backend.
 - **`tsconfig.json`**: TypeScript configuration for the backend.
-- **`logs/`**: Stores backend logs.
+- **`logs/`**: Stores backend logs *(not stored in GitHub)*.
 - **`prisma/`**: Contains Prisma schema and migration files for database management.
 - **`scripts/`**: Utility scripts for backend tasks.
 - **`src/`**: The main source code for the backend, including API routes, services, and utilities.
@@ -33,7 +33,6 @@ This directory contains the backend code and related configurations:
 This directory contains AWS Cloud Development Kit (CDK) code for managing infrastructure as code:
 
 - **`.npmignore`**: Specifies files to ignore when publishing the CDK package.
-- **`cdk.context.json`**: Stores context values for the CDK app.
 - **`cdk.json`**: Configuration for the CDK Toolkit.
 - **`jest.config.js`**: Configuration for Jest unit tests.
 - **`package.json`**: Lists dependencies and scripts for the CDK project.
@@ -44,32 +43,26 @@ This directory contains AWS Cloud Development Kit (CDK) code for managing infras
 
 ### Database Directory (`database/`)
 
-This directory contains database-related files:
+This directory contains database-related files and stores data for local persistance:
 
-- **`.env`**: Environment variables for the database.
+- **`.env`**: Environment variables for the database *(not stored in GitHub)*.
 - **`.example.env`**: Example environment variables for reference.
-- **`data/`**: Stores database data files.
-- **`logs/`**: Stores database logs.
+- **`data/`**: Stores database data files *(not stored in GitHub)*.
+- **`logs/`**: Stores database logs *(not stored in GitHub)*.
 
 ### Documentation Directory (`docs/`)
 
 This directory contains documentation files for the project. It is implemented as a Git submodule and directly linked as a separate Git repository for the project's wiki pages. This setup allows for centralized management of documentation, making it easier to update and maintain the wiki content alongside the codebase. Visit the [Developer Guide](https://github.com/Dominicdaniel86/Mursica-FM/wiki/Developer-Guide) Wiki page for more details.
 
-- **`APIs.md`**: Details about the available APIs and their usage.
-- **`Architecture.md`**: Explains the technical structure and design principles of the project.
-- **`Contributing.md`**: Guidelines for contributing to the project.
-- **`Developing.md`**: Instructions for setting up and managing the development environment.
-- **`Home.md`**: The main wiki page for the project.
-- **`Project-Structure.md`**: This file, which explains the project structure.
-
 ### Frontend Directory (`frontend/`)
 
-This directory contains the frontend code and related configurations. While the exact structure is not fully visible, it typically includes:
+This directory contains the frontend code and related configurations. The structure is organized as follows:
 
-- **`src/`**: The main source code for the frontend, including components, pages, and utilities.
-- **`public/`**: Static assets like images and HTML files.
-- **`package.json`**: Lists dependencies and scripts for the frontend.
-- **`tsconfig.json`**: TypeScript configuration for the frontend.
+- **`package.json`**: Specifies dependencies, scripts, and metadata for the frontend project.
+- **`tsconfig.json`**: TypeScript configuration file, defining compiler options and project settings for the frontend.
+- **`src/`**: The main source code for the frontend logic.
+- **`public/`**: Contains static assets such as images, icons, and the HTML and CSS files.
+- **`dist/`**: The output directory for the production build, containing optimized and minified files ready for deployment *(not stored in GitHub)*.
 
 ### Media Directory (`media/`)
 
@@ -82,8 +75,8 @@ This directory contains media assets such as images, icons, and design files. Fo
 
 This directory contains utility scripts that automate various tasks in the project:
 
-- **`installation.sh`**: A script to set up the project environment, install dependencies, and configure services like Docker and AWS.
-- Other potential scripts for deployment, database migrations, or maintenance tasks.
+- **`installation.sh`**: A script to set up the project environment, install dependencies, and configure services like Docker and AWS. This script is necessary for the AWS EC2 instances deployment.
+- Other potential scripts for deployment, database migrations, or maintenance tasks will be added in the future.
 
 ### Server Directory (`server/`)
 
@@ -91,8 +84,7 @@ This directory contains server-related configurations and files for hosting the 
 
 - **`Dockerfile`**: Defines the Docker image for the server, including build and runtime configurations.
 - **`nginx.conf`**: Configuration file for the Nginx web server, handling HTTP requests and reverse proxying to the backend.
-- **`logs/`**: Stores server logs, such as `access.log` and `error.log`, for monitoring and debugging.
-- Other potential files for SSL certificates or additional server configurations.
+- **`logs/`**: Stores server logs, such as `access.log` and `error.log`, for monitoring and debugging *(not stored in GitHub)*.
 
 ---
 
