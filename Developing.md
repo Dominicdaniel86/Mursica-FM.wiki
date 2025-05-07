@@ -44,31 +44,25 @@ You will find an `.example.env` file in the `/database` directory. You need to c
 
 **6. Start the application**
 
-**For Windows users:** Before starting the application, ensure that all `.sh` files use the LF (Line Feed) file ending. This guarantees compatibility in Linux-based environments, such as Docker containers, and prevents potential script execution issues.
+To set up and start the application, use the `developer-setup.sh` script found in the `/scripts` folder. This script will handle all necessary steps, such as installing dependencies, building the frontend, and starting the containers.
 
-Run the following command to build and start the application:
-
-```bash
-docker compose up -d --build
-```
-
-**7. Migrate the database and compile the frontend**
-
-Before accessing the application, you need to migrate the Prisma data to the database. Run the following commands:
+Run the following command in your terminal:
 
 ```bash
-cd ./backend
-npm run prisma:migrate
+bash ./scripts/developer-setup.sh
 ```
 
-Next, compile the JavaScript code for the frontend:
+**For Windows users:** You can alternatively use the `developer-setup.ps1` script, also located in the `/scripts` folder. This PowerShell script is tailored for Windows environments. Run it using:
 
-```bash
-cd ./frontend
-npm run build
+```powershell
+./scripts/developer-setup.ps1
 ```
 
-**8. Access the application**
+Both scripts will ensure that all dependencies are installed, the database is migrated, and the application is started.
+
+**Note:** Before running the scripts, ensure that all `.sh` files use the LF (Line Feed) file ending. This guarantees compatibility in Linux-based environments, such as Docker containers, and prevents potential script execution issues.
+
+**7. Access the application**
 
 Once running, you can open the application in your browser at [http://127.0.0.1:80](http://127.0.0.1:80).
 
@@ -79,12 +73,6 @@ To stop and remove the running containers, use:
 ```bash
 docker compose down
 ```
-
-### Additional Step: Install npm packages
-
-Not needed for starting the application, but useful for development and auto-completion.
-
-Navigate to both the `/backend` and `/frontend` folders to execute `npm install`. Tools like *VS Code* can use the created `node_modules` directories to verify the installation of needed dependencies during development.
 
 ### Setup for Efficient Development
 
