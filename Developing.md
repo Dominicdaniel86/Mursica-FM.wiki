@@ -49,7 +49,7 @@ To set up and start the application, use the `developer-setup.sh` script found i
 Run the following command in your terminal:
 
 ```bash
-bash ./scripts/developer-setup.sh
+Make dev-setup
 ```
 
 **For Windows users:** You can alternatively use the `developer-setup.ps1` script, also located in the `/scripts` folder. This PowerShell script is tailored for Windows environments. Run it using:
@@ -66,13 +66,23 @@ Both scripts will ensure that all dependencies are installed, the database is mi
 
 Once running, you can open the application in your browser at [http://127.0.0.1:80](http://127.0.0.1:80).
 
-### Stopping the Application
+#### Stopping the Application
 
 To stop and remove the running containers, use:
 
 ```bash
 docker compose down
 ```
+
+**8. Additional steps**
+
+The [Makefile](https://github.com/Dominicdaniel86/Mursica-FM/blob/main/Makefile) includes several automation steps to streamline development, such as validating development tool installations, updating dependencies, and activating Git hooks. To view the list of available commands, run the following in your *Bash* terminal:
+
+```bash
+make help
+```
+
+**Note:** The `Makefile` is designed to work on Linux or macOS systems. For Windows users, it is recommended to use [WSL (Windows Subsystem for Linux)](https://learn.microsoft.com/en-us/windows/wsl/about) to ensure compatibility and a smooth experience.
 
 ### Setup for Efficient Development
 
