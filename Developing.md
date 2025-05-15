@@ -49,7 +49,7 @@ To set up and start the application, use the `developer-setup.sh` script found i
 Run the following command in your terminal:
 
 ```bash
-Make dev-setup
+make dev-setup
 ```
 
 **For Windows users:** You can alternatively use the `developer-setup.ps1` script, also located in the `/scripts` folder. This PowerShell script is tailored for Windows environments. Run it using:
@@ -94,7 +94,7 @@ Developing new features can become tedious if you need to restart the container 
 
 3. **Use Prisma Studio**: Prisma Studio is a powerful tool for interacting with the database. It provides a user-friendly interface to view and edit data during development. To start Prisma Studio, navigate to the `/backend` directory and run the following command: `npm run prisma:studio`.
 
-3. **Auto-compile TypeScript**: To automatically compile your TypeScript into JavaScript on every save, run `npm run start` in the `frontend` directory and `npm run dev` in the backend directory.
+4. **Auto-compile TypeScript**: To automatically compile your TypeScript into JavaScript on every save, run `npm run start` in the `frontend` directory and `npm run dev` in the backend directory.
 
 Keep in mind that each of these steps requires running containers. Additionally, steps 1 and 3 will need separate terminal instances.
 
