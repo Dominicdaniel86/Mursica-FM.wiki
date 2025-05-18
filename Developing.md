@@ -105,8 +105,9 @@ To ensure a smooth development experience, it is recommended to keep the followi
 - **Terminal 1:** Run `docker-compose up --build` to manage the application's services.
 - **Terminal 2:** Run `npm run prisma:studio` in the /backend directory to manage the database.
 - **Terminal 3:** Run `npm run start` in the /frontend directory to auto-compile frontend code changes.
-- **Terminal 4:** `npm run dev` in the /backend directory to auto-compile backend code changes.
 - **Terminal 4:** Use this additional terminal for other commands or tasks as needed.
+
+- **Terminal 4:** `npm run dev` in the /backend directory to auto-compile backend code changes. (not needed anymore, automatically executed in the backend!)
 
 ---
 

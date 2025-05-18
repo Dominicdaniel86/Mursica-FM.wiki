@@ -2,84 +2,106 @@ This section documents the backend APIs available in the Mursica-FM project. The
 
 ---
 
-#### **Authentication APIs**
-
-##### `GET /api/auth/spotify/callback`
-
-- **Description:** Handles the Spotify OAuth callback after user login. Validates the state parameter to prevent CSRF attacks and exchanges the authorization code for an access token.
-- **Usage:** This endpoint is called automatically by Spotify after the user logs in.
-- **Response:**
-    - Redirects the user to `/static/html/admin.html` on success.
-    - Redirects with an error query parameter (`state_mismatch`) if the state validation fails.
-
-##### `POST /api/auth/spotify/logout`
-
-- **Description:** Logs the user out by invalidating their session and clearing any stored tokens.
-- **Usage:** Call this endpoint to log out the current user.
-- **Response:**
-    - `200 OK`: Returns a success message indicating the user has been logged out.
-    - `500 Internal Server Error`: Returns an error message if the logout process fails.
+### **Admin APIs**
 
 ---
 
-#### **Admin Control APIs**
+### **Authentication APIs**
 
-##### `POST /api/admin/control/skip`
+#### `GET /api/auth/confirm-email`
 
-- **Description:** Skips the currently playing track on the Spotify player.
-- **Usage:** Call this endpoint to skip to the next track. Requires a valid Spotify OAuth token.
-- **Response:**
-    - `200 OK`: Returns a success message indicating the track was skipped.
-    - `500 Internal Server Error`: Returns an error message if the operation fails.
-
-##### `GET /api/admin/control/volume`
-
-- **Description:** Retrieves the current playback volume of the Spotify player.
-- **Usage:** Call this endpoint to get the current volume level. Requires a valid Spotify OAuth token.
-- **Response:**
-    - `200 OK`: Returns the current volume as a string.
-    - `500 Internal Server Error`: Returns an error message if the operation fails.
-
-##### `PUT /api/admin/control/volume`
-
-- **Description:** Changes the playback volume of the Spotify player.
-- **Usage:** Call this endpoint with a `volume` query parameter to set the desired volume level. Requires a valid Spotify OAuth token.
+- **Description:** Confirms a user's email address using a verification token sent via email during registration. This endpoint is typically triggered by clicking the verification link in the email. Upon success or failure, the user is redirected to a corresponding static HTML page indicating the result.
 - **Query Parameters:**
-    - `volume` (string): The desired volume level (e.g., `50` for 50%).
+  - `token` (string) - The email confirmation token.
 - **Response:**
-    - `200 OK`: Returns a success message indicating the volume was changed.
-    - `500 Internal Server Error`: Returns an error message if the operation fails.
+  - **On success**: Redirects to `/static/html/email-validation/validation-success.html`
+  - **On failure**: Redirects to `/static/html/email-validation/validation-failure.html`
+
+#### `POST /api/auth/login`
+
+- **Description:** Authenticates a user with a provided username, email, and password. Upon successful login, a JWT token is returned along with user information. Either the `username` or `email` must be provided to identify the user, along with the correct `password`.
+- **Required Body:**
+  ```json
+  {
+    "username": "string", // optional if email is provided
+    "email": "string",    // optional if username is provided
+    "password": "string"
+  }
+  ```
+- **Response:**
+  - `200 OK`: Login was successful. Returns a JWT token and user details.
+  ```json
+  {
+    "message": "Login successful!",
+    "token": "jwt-token-string",
+    "user": {
+      "name": "string",
+      "email": "string"
+    }
+  }
+  ```
+  - `400 Bad Request`: One or more input parameters are invalid.
+  - `403 Forbidden`: Login failed due to an incorrect password or the account has not been verified.
+  - `404 Not Found`: No account was found matching the provided username/email.
+  - `500 Internal Server Error`: An unexpected error occurred during login.
+
+#### `POST /api/auth/logout`
+
+- **Description:** Logs out a user by invalidating the provided authentication token. Either the `username` or `email` must be provided along with the token. This action ensures that the session associated with the token is terminated.
+- **Required Body:**
+  ```json
+  {
+    "username": "string", // optional if email is provided
+    "email": "string",    // optional if username is provided
+    "token": "string"
+  }
+  ```
+- **Response:**
+  - `200 OK`: Logout was successful. The token has been invalidated. A simple confirmation message gets returned.
+  - `400 Bad Request`: The provided parameters are invalid.
+  - `404 Not Found`: The user or token was not found.
+  - `500 Internal Server Error`:  An unexpected error occurred during logout.
+
+#### `POST /api/auth/register`
+
+- **Description:** Registers a new user account with a provided username, email, and password. Upon successful registration, a validation email is sent to the user.
+- **Required Body:**
+  ```json
+  {
+    "username": "string",
+    "email": "string",
+    "password": "string",
+  }
+  ```
+- **Response:**
+  - `200 OK`: Registration was successful. A confirmation message is returned and a validation email is sent.
+  - `400 Bad Request`: The input parameters are invalid or the user already exists. The response includes a relevant error message.
+  - `409 Conflice`: A user with this name or email already exists.
+  - `500 Internal Server Error`:  An unexpected error occurred during registration.
+
+#### `POST /api/auth/resend-verification`
+
+- **Description:** Resends a verification email to the specified user. This is useful when a user has not yet verified their account but has already registered. Only unverified users can request a new verification email.
+- **Required Body:**
+  ```json
+  {
+    "username": "string"
+  }
+  ```
+- **Response:**
+  - `200 OK`: The verification email was sucessfully resent. Returns a simple confirmation message.
+  - `400 Bad Request`: The provided username is invalid.
+  - `404 Not Found`: No user was found with the given username.
+  - `409 Conflict`: The user has already verified their email address.
+  - `500 Internal Server Error`: An unexpected error occurred while processing the request.
 
 ---
 
-#### **Spotify Player APIs**
-
-##### `POST /api/admin/control/play`
-
-- **Description:** Starts playback of the currently active track on the Spotify player.
-- **Usage:** Call this endpoint to resume playback. Requires a valid Spotify OAuth token.
-- **Response:**
-    - `200 OK`: Returns a success message indicating playback has started.
-    - `500 Internal Server Error`: Returns an error message if the operation fails.
-
-##### `POST /api/admin/control/pause`
-
-- **Description:** Pauses playback of the currently active track on the Spotify player.
-- **Usage:** Call this endpoint to pause playback. Requires a valid Spotify OAuth token.
-- **Response:**
-    - `200 OK`: Returns a success message indicating playback has been paused.
-    - `500 Internal Server Error`: Returns an error message if the operation fails.
+### **Authentication - Spotify APIs**
 
 ---
 
-#### **General APIs**
-
-##### `GET /api`
-
-- **Description:** A simple test endpoint to verify that the backend is running.
-- **Usage:** Call this endpoint to check the backend's availability.
-- **Response:**
-    - `200 OK`: Returns a message saying "Hello from the backend!".
+### **Tracks APIs**
 
 ---
 
