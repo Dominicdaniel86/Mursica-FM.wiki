@@ -59,6 +59,7 @@ This section documents the backend APIs available in the Mursica-FM project. The
 - **Response:**
   - `200 OK`: Logout was successful. The token has been invalidated. A simple confirmation message gets returned.
   - `400 Bad Request`: The provided parameters are invalid.
+  `403 Forbidden`: The provided credentials are incorrect, the account is not verified, or the token is invalid.
   - `404 Not Found`: The user or token was not found.
   - `500 Internal Server Error`:  An unexpected error occurred during logout.
 
@@ -98,6 +99,26 @@ This section documents the backend APIs available in the Mursica-FM project. The
 ---
 
 ### **Authentication - Spotify APIs**
+
+#### `GET /api/auth/spotify/login`
+
+- **Description:** Initiates the Spotify authentication process for a logged-in user. This endpoint validates the user session via cookies and redirects the user to Spotify's login and authorization page. This is the first step in connecting a user's Spotify account to the Mursica-FM service.
+- **Response:**
+- `302 Found`: Redirects to Spotify's login/authorization page.
+- `400 Bad Request`: One or more cookies are missing or invalid.
+- `403 Forbidden`: The user's session is invalid, expired, or the user is not verified.
+- `404 Not Found`: User does not exist in the database.
+- `500 Internal Server Error`: An unexpected error occurred during token validation or redirect preparation.
+
+#### `GET /api/auth/spotify/callback`
+
+- **Description:** Handles the callback from Spotify after user authorization. This endpoint validates the returned OAuth `state` and `code` parameters, then completes the authorization process by exchanging the code for Spotify access tokens. On success, the user is redirected to the admin dashboard.
+- **Query Parameters:**
+  - `code` (string) - The authorization code returned by Spotify.
+  - `state` (string) - The original state parameter to prevent CSRF attacks.
+- **Response:**
+  - `302 Found:` Redirects to `/static/html/admin.html` on success.
+  - `302 Found:` Redirects to a URL with an error message if validation or authorization fails. The errors may include internal errors or problems with state validation.
 
 ---
 
