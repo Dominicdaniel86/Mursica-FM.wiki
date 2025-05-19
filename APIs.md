@@ -6,6 +6,105 @@ This section documents the backend APIs available in the Mursica-FM project. The
 
 ---
 
+### **Admin Control**
+
+#### `PUT /api/admin/control/play`
+
+- **Description:** Plays or resumes the current track in the Spotify player. This endpoint requires authentication and an active session.
+- **Required Body:**
+  ```json
+  {
+    "username": "string", // optional if email is provided
+    "email": "string",    // optional if username is provided
+    "token": "string"
+  }
+  ```
+- **Response:**
+  - `200 OK`: Track successfully started playing. Returns a simple confirmation message.
+  - `400 Bad Request`: The provided parameters are invalid.
+  - `401 Unauthorized`: No OAuth token found for the user.
+  - `403 Forbidden`: The session is invalid or the user lacks necessary permissions.
+  - `404 Not Found`: The user was not found.
+  - `500 Internal Server Error`: An unexpected error occurred while playing the track.
+
+#### `PUT /api/admin/control/stop`
+
+- **Description:** Pauses the currently playing track in the Spotify player. This endpoint requires authentication and an active session.
+- **Required Body:**
+  ```json
+  {
+    "username": "string", // optional if email is provided
+    "email": "string",    // optional if username is provided
+    "token": "string"
+  }
+  ```
+- **Response:**
+  - `200 OK`: Track successfully paused. Returns a simple confirmation message.
+  - `400 Bad Request`: The provided parameters are invalid.
+  - `401 Unauthorized`: No OAuth token found for the user.
+  - `403 Forbidden`: The session is invalid or the user lacks necessary permissions.
+  - `404 Not Found`: The user was not found.
+  - `500 Internal Server Error`: An unexpected error occurred while pausing the track.
+
+#### `POST /api/admin/control/skip`
+
+- **Description:** Skips the currently playing track and moves to the next track in the queue. This endpoint requires authentication and an active session.
+- **Required Body:**
+  ```json
+  {
+    "username": "string", // optional if email is provided
+    "email": "string",    // optional if username is provided
+    "token": "string"
+  }
+  ```
+- **Response:**
+  - `200 OK`: Track successfully skipped. Returns a simple confirmation message.
+  - `400 Bad Request`: The provided parameters are invalid.
+  - `401 Unauthorized`: No OAuth token found for the user.
+  - `403 Forbidden`: The session is invalid or the user lacks necessary permissions.
+  - `404 Not Found`: The user was not found.
+  - `500 Internal Server Error`: An unexpected error occurred while skipping the track.
+
+#### `GET /api/admin/control/volume`
+
+- **Description:** Retrieves the current volume level of the Spotify player. This endpoint requires authentication and an active session.
+- **Required Body:**
+  ```json
+  {
+    "username": "string", // optional if email is provided
+    "email": "string",    // optional if username is provided
+    "token": "string"
+  }
+  ```
+- **Response:**
+  - `200 OK`: Successfully retrieved the current volume. Returns the volume level as a string.
+  - `400 Bad Request`: The provided parameters are invalid.
+  - `401 Unauthorized`: No OAuth token found for the user.
+  - `403 Forbidden`: The session is invalid or the user lacks necessary permissions.
+  - `404 Not Found`: The user was not found.
+  - `500 Internal Server Error`: An unexpected error occurred while retrieving the volume.
+
+#### `PUT /api/admin/control/volume`
+
+- **Description:** Changes the volume level of the Spotify player. This endpoint requires authentication and an active session.
+- **Required Body:**
+  ```json
+  {
+    "username": "string", // optional if email is provided
+    "email": "string",    // optional if username is provided
+    "token": "string"
+  }
+  ```
+- **Query Parameters:**
+  - `volume` (string) - The desired volume level (typically a number between 0-100).
+- **Response:**
+  - `200 OK`: Volume successfully changed. Returns a simple confirmation message.
+  - `400 Bad Request`: The provided parameters are invalid.
+  - `401 Unauthorized`: No OAuth token found for the user.
+  - `403 Forbidden`: The session is invalid or the user lacks necessary permissions.
+  - `404 Not Found`: The user was not found.
+  - `500 Internal Server Error`: An unexpected error occurred while changing the volume.
+
 ### **Authentication APIs**
 
 #### `GET /api/auth/confirm-email`
@@ -122,8 +221,96 @@ This section documents the backend APIs available in the Mursica-FM project. The
 
 ---
 
+### **Session & Guest APIs**
+
+#### `POST /api/admin/session/start`
+
+- **Description:** Starts a new session for the authenticated admin user. A session is required for controlling Spotify playback and managing the radio station. Only one active session per user is allowed.
+- **Required Body:**
+  ```json
+  {
+    "username": "string", // optional if email is provided
+    "email": "string",    // optional if username is provided
+    "token": "string"
+  }
+  ```
+- **Response:**
+  - `200 OK`: Session successfully started. Returns a session token.
+  ```json
+  {
+    "message": "Session started",
+    "token": "session-token-string"
+  }
+  ```
+  - `400 Bad Request`: The provided parameters are invalid.
+  - `403 Forbidden`: The user's authentication is invalid or the user lacks necessary permissions.
+  - `404 Not Found`: The user was not found.
+  - `409 Conflict`: A session for this user already exists.
+  - `500 Internal Server Error`: An unexpected error occurred while creating the session.
+
+#### `POST /api/admin/session/stop`
+
+- **Description:** Stops the currently active session for the authenticated admin user. This will end the radio broadcast and disconnect the Spotify playback control.
+- **Required Body:**
+  ```json
+  {
+    "username": "string", // optional if email is provided
+    "email": "string",    // optional if username is provided
+    "token": "string"
+  }
+  ```
+- **Response:**
+  - `200 OK`: Session successfully stopped. Returns a simple confirmation message.
+  - `400 Bad Request`: The provided parameters are invalid.
+  - `403 Forbidden`: The user's authentication is invalid or the user lacks necessary permissions.
+  - `404 Not Found`: The user or active session was not found.
+  - `500 Internal Server Error`: An unexpected error occurred while stopping the session.
+
+#### `POST /api/guest/join`
+
+- **Description:** Allows a guest user to join an active session using a session ID. This endpoint creates a guest entry in the session and returns a guest token for subsequent authentication.
+- **Required Body:**
+  ```json
+  {
+    "sessionId": "string",
+    "username": "string"
+  }
+  ```
+- **Response:**
+  - `200 OK`: Guest successfully joined the session. Returns a guest token and session details.
+  ```json
+  {
+    "message": "Guest joined successfully!",
+    "guestToken": "guest-token-string",
+    "username": "string",
+    "sessionId": "string"
+  }
+  ```
+  - `400 Bad Request`: One or more required parameters are missing or invalid.
+  - `404 Not Found`: The specified session was not found.
+  - `409 Conflict`: A guest with the same username already exists in this session.
+  - `500 Internal Server Error`: An unexpected error occurred while processing the request.
+
+#### `POST /api/guest/leave`
+
+- **Description:** Allows a guest user to leave a session they previously joined. This endpoint removes the guest from the session and invalidates their guest token.
+- **Required Body:**
+  ```json
+  {
+    "username": "string",
+    "sessionId": "string",
+    "guestToken": "string"
+  }
+  ```
+- **Response:**
+  - `200 OK`: Guest successfully left the session. Returns a simple confirmation message.
+  - `400 Bad Request`: One or more required parameters are missing or invalid.
+  - `401 Unauthorized`: The provided guest token is invalid or has expired.
+  - `404 Not Found`: The specified guest or session was not found.
+  - `500 Internal Server Error`: An unexpected error occurred while processing the request.
+
 ### **Tracks APIs**
 
 ---
 
-This API documentation provides a high-level overview of the backend endpoints. For more details on the implementation, refer to the source code in the `src/api/` directory.
+This API documentation provides a high-level overview of the backend endpoints. For more details on the implementation, refer to the source code in the `src/` directory.
