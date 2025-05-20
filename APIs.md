@@ -311,6 +311,59 @@ This section documents the backend APIs available in the Mursica-FM project. The
 
 ### **Tracks APIs**
 
+#### `GET /api/tracks/search`
+
+- **Description:** Searches for tracks in Spotify based on a provided track title. This endpoint supports both admin and guest authentication.
+- **Required Body:**
+  ```json
+  {
+    "username": "string", // optional if email is provided
+    "email": "string",    // optional if username is provided
+    "token": "string"     // can be admin token or guest token
+  }
+  ```
+- **Query Parameters:**
+  - `trackTitle` (string) - The title of the track to search for.
+- **Response:**
+  - `200 OK`: Successfully retrieved tracks. Returns a JSON object containing an array of tracks.
+  ```json
+  {
+    "tracks": [
+      {
+        // track data from Spotify API
+      }
+    ]
+  }
+  ```
+  - `400 Bad Request`: The provided parameters are invalid.
+  - `401 Unauthorized`: The provided token is invalid.
+  - `404 Not Found`: No tracks found for the given title.
+  - `500 Internal Server Error`: An unexpected error occurred during the search.
+
+#### `POST /api/tracks/select`
+
+- **Description:** Selects a track to add to the session wishlist. This endpoint supports both admin and guest authentication.
+- **Required Body:**
+  ```json
+  {
+    "token": "string",           // admin token or guest token
+    "username": "string",        // optional if email is provided
+    "email": "string",           // optional if username is provided
+    "sessionId": "string",       // the ID of the current session
+    "trackId": "string",         // Spotify track ID
+    "trackTitle": "string",      // title of the track
+    "trackArtist": "string",     // artist of the track
+    "trackAlbum": "string",      // album of the track
+    "trackCoverURL": "string",   // URL to the track cover image
+    "trackDuration": "number"    // duration of the track in milliseconds
+  }
+  ```
+- **Response:**
+  - `200 OK`: Track successfully added to wishlist. Returns a simple confirmation message.
+  - `400 Bad Request`: One or more required parameters are missing or invalid.
+  - `401 Unauthorized`: No OAuth token found or the provided token is invalid.
+  - `500 Internal Server Error`: An unexpected error occurred while adding the track to the wishlist.
+
 ---
 
 This API documentation provides a high-level overview of the backend endpoints. For more details on the implementation, refer to the source code in the `src/` directory.
